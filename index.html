@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charlotte & Joshua | Wedding RSVP</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#fffef8;color:#333}
+.hero{background:linear-gradient(135deg,#f4dc6b,#d8efc8);padding:70px 20px;text-align:center}
+.hero h1{font-size:3rem;margin:0}
+.section{max-width:900px;margin:auto;padding:20px}
+.card{background:#fff;border-radius:16px;padding:24px;margin:18px 0;box-shadow:0 4px 15px rgba(0,0,0,.08)}
+input,select,button{width:100%;padding:12px;margin-top:10px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box}
+button{background:#cfae22;color:#fff;border:none;cursor:pointer}
+#rsvpForm{display:none}
+.countdown{font-size:1.4rem;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="hero">
+<h1>Charlotte & Joshua</h1>
+<h3>October 22, 2026</h3>
+<p>Ad Meliora Countryside Garden • Amadeo, Cavite</p>
+<div class="countdown" id="countdown"></div>
+</div>
+
+<div class="section">
+
+<div class="card">
+<h2>RSVP</h2>
+<p>Search your name to access the RSVP form.</p>
+<input id="guestName" placeholder="Enter your full name">
+<button onclick="searchGuest()">Search</button>
+<div id="result"></div>
+</div>
+
+<div class="card" id="rsvpForm">
+<h2>Confirm Attendance</h2>
+<p id="guestInfo"></p>
+<select id="attendance">
+<option value="">Select Response</option>
+<option>Attending</option>
+<option>Not Attending</option>
+</select>
+<button onclick="submitRSVP()">Submit RSVP</button>
+</div>
+
+<div class="card">
+<h2>Dress Code</h2>
+<p><strong>Colors:</strong> Yellow & Pastel Green</p>
+<p>Garden Wedding Formal Attire</p>
+</div>
+
+<div class="card">
+<h2>Venue</h2>
+<p>Ad Meliora Countryside Garden, Amadeo, Cavite</p>
+<iframe width="100%" height="300" style="border:0"
+src="https://maps.google.com/maps?q=Amadeo%20Cavite&output=embed"></iframe>
+</div>
+
+<div class="card">
+<h2>FAQ</h2>
+<p><strong>Can I bring additional guests?</strong><br>No. Only invited guests listed in our RSVP system may attend.</p>
+<p><strong>What time should I arrive?</strong><br>Please arrive 30 minutes before the ceremony.</p>
+</div>
+
+</div>
+
+<script>
+const guests = {
+"charlotte calma":1,
+"christian joshua bautista":1,
+"christine calma":3
+};
+
+let currentGuest="";
+
+function searchGuest(){
+ const name=document.getElementById("guestName").value.trim().toLowerCase();
+ const result=document.getElementById("result");
+
+ if(guests[name]!==undefined){
+   currentGuest=name;
+   result.innerHTML="✅ Invitation found.";
+   document.getElementById("rsvpForm").style.display="block";
+   document.getElementById("guestInfo").innerHTML="Allowed Guests: "+guests[name];
+ }else{
+   result.innerHTML="❌ Sorry, your name is not on the guest list.";
+   document.getElementById("rsvpForm").style.display="none";
+ }
+}
+
+function submitRSVP(){
+ const attendance=document.getElementById("attendance").value;
+ if(!attendance){ alert("Please select a response."); return; }
+ alert("Thank you! RSVP recorded for "+currentGuest);
+}
+
+const weddingDate = new Date("October 22, 2026 00:00:00");
+function updateCountdown(){
+ const now=new Date();
+ const diff=weddingDate-now;
+ const days=Math.floor(diff/(1000*60*60*24));
+ document.getElementById("countdown").innerHTML=days+" days until our wedding";
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
+
+</body>
+</html>
